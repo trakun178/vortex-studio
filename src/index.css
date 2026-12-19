@@ -81,10 +81,8 @@ body {
   animation: fab-spin 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* выравниваем кнопку Bitrix24 под наш FAB (правый край 24px) */
-#bx24-social-network,
-[class*="bx24"][style*="fixed"],
-iframe[src*="bitrix24"] {
-  right: 24px !important;
+/* выравниваем кнопку Bitrix24 под наш FAB: центр на одной вертикали */
+.b24-widget-button-position-bottom-right {
+  right: 17.5px !important; /* 24px (наш right-6) + 28px (радиус FAB) − 34.5px (радиус Bitrix 69px) */
   left: auto !important;
 }
