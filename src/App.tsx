@@ -796,11 +796,11 @@ function Portfolio() {
                 (item as any).link && window.open((item as any).link, "_blank")
               }
             >
-              <div className="relative overflow-hidden bg-[#141c24]">
+              <div className="relative h-52 overflow-hidden bg-[#141c24]">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-[#080b0f20] to-transparent" />
               </div>
@@ -1409,7 +1409,7 @@ function FloatingContact() {
   const current = FAB_ICONS[iconIdx];
 
   return (
-    <div className="fixed bottom-32 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-32 right-6 z-50 flex flex-col items-center gap-3">
       {chatOpen && (
         <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#0e1318] sm:static sm:z-auto sm:w-80 sm:max-w-[calc(100vw-2rem)] sm:max-h-[calc(100dvh-5rem)] sm:rounded-xl sm:border sm:border-[#1e2d3d] sm:shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 bg-[#141c24] border-b border-[#1e2d3d] shrink-0">
