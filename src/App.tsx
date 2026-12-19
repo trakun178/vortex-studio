@@ -138,10 +138,11 @@ const PORTFOLIO = [
     link: "https://peretyazhka.sofoniya.ru/",
   },
   {
-    title: "LoftStudio",
-    category: "Дизайн / Лендинг",
-    year: "2025",
-    img: "https://images.unsplash.com/photo-1735948055457-8d816fb80a87?w=600&h=400&fit=crop&auto=format",
+    title: "Бот-касса Озон Банк",
+    category: "Max-бот · касса и приём оплат",
+    year: "2026",
+    img: "/img/ozonbot.png",
+    link: "https://max.ru/id101102624468_2_bot",
   },
   {
     title: "TradePulse",
@@ -799,7 +800,7 @@ function Portfolio() {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-[#080b0f20] to-transparent" />
               </div>
@@ -807,12 +808,11 @@ function Portfolio() {
                 <div className="flex items-start justify-between">
                   <div>
                     <h3
-                      className={`text-lg font-black transition-colors duration-200 ${hovered === i ? "text-[#39ff6e]" : "text-[#e8eef4]"}`}
-                      style={{ fontFamily: "var(--font-display)" }}
+                      className={`text-lg font-black leading-tight min-h-[3.5rem] transition-colors duration-200 ${hovered === i ? "text-[#39ff6e]" : "text-[#e8eef4]"}`}
                     >
                       {item.title}
                     </h3>
-                    <p className="text-[#4a6070] text-xs mt-0.5">
+                    <p className="text-[#4a6070] text-xs mt-0.5 min-h-[2.25rem]">
                       {item.category}
                     </p>
                   </div>
@@ -1299,20 +1299,6 @@ function FloatingContact() {
   const [iconFading, setIconFading] = useState(false);
   const FAB_ICONS = [
     {
-      key: "chat",
-      color: "#39ff6e",
-      svg: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M21 12c0 4.4-4 8-9 8-1 0-2-.1-2.9-.4L4 21l1.6-3.1C4.6 16.6 4 14.4 4 12c0-4.4 4-8 9-8s8 3.6 8 8Z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-    {
       key: "tg",
       color: "#229ed9",
       svg: (
@@ -1423,7 +1409,7 @@ function FloatingContact() {
   const current = FAB_ICONS[iconIdx];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-24 right-6 z-50 flex flex-col items-end gap-3">
       {chatOpen && (
         <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#0e1318] sm:static sm:z-auto sm:w-80 sm:max-w-[calc(100vw-2rem)] sm:max-h-[calc(100dvh-5rem)] sm:rounded-xl sm:border sm:border-[#1e2d3d] sm:shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 bg-[#141c24] border-b border-[#1e2d3d] shrink-0">
