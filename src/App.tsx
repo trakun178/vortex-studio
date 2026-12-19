@@ -769,7 +769,7 @@ function Portfolio() {
   return (
     <section id="портфолио" className="py-28">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div className="flex flex-col gap-4 mb-14">
           <div>
             <SectionLabel>Работы</SectionLabel>
             <h2
@@ -779,7 +779,7 @@ function Portfolio() {
               Портфолио
             </h2>
           </div>
-          <p className="text-[#7a9ab0] max-w-sm text-sm leading-relaxed">
+          <p className="text-[#7a9ab0] max-w-xl text-sm leading-relaxed">
             Каждый проект — уникальное решение под задачи бизнеса. Никаких
             шаблонов — только проектирование с нуля.
           </p>
@@ -800,7 +800,7 @@ function Portfolio() {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-[#080b0f20] to-transparent" />
               </div>
@@ -1409,7 +1409,7 @@ function FloatingContact() {
   const current = FAB_ICONS[iconIdx];
 
   return (
-    <div className="fixed bottom-24 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-32 right-6 z-50 flex flex-col items-end gap-3">
       {chatOpen && (
         <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#0e1318] sm:static sm:z-auto sm:w-80 sm:max-w-[calc(100vw-2rem)] sm:max-h-[calc(100dvh-5rem)] sm:rounded-xl sm:border sm:border-[#1e2d3d] sm:shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 bg-[#141c24] border-b border-[#1e2d3d] shrink-0">
