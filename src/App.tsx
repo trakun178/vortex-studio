@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import YandexAds from "./YandexAds";
 
 // Бэкенд (Google Apps Script): заявки, чат, брифы
 const API_HOOK =
@@ -1711,6 +1712,7 @@ export default function App() {
       <Subscriptions />
       <Portfolio />
       <Contact />
+      <YandexAds />
       <Footer />
       <FloatingContact />
     </div>
