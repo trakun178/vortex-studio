@@ -796,11 +796,11 @@ function Portfolio() {
                 (item as any).link && window.open((item as any).link, "_blank")
               }
             >
-              <div className="relative h-52 overflow-hidden bg-[#141c24]">
+              <div className="relative overflow-hidden bg-[#141c24]">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-[#080b0f20] to-transparent" />
               </div>
@@ -1594,7 +1594,7 @@ function FloatingContact() {
             </span>
             <span
               className="w-11 h-11 rounded-full flex items-center justify-center border bg-[#0e1318] shadow-lg hover:shadow-[0_0_20px_#7c6cfa50] transition-all duration-200"
-              style={{ color: "#7c6cfa", borderColor: "#7c6cfa60" }}
+              style={{ color: "#39ff6e", borderColor: "#7c6cfa60" }}
             >
               <svg
                 width="16"
