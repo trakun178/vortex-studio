@@ -20,6 +20,14 @@
     <meta name="geo.region" content="RU" />
     <meta name="theme-color" content="#0a0f0a" />
 
+    <!-- ===== ШРИФТЫ: один запрос вместо трёх @import, только нужные начертания ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+
     <!-- ===== FAVICON (положи файлы в папку public/) ===== -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -118,11 +126,21 @@
             return;
           }
         }
-        ((k = e.createElement(t)),
-          (a = e.getElementsByTagName(t)[0]),
-          (k.async = 1),
-          (k.src = r),
-          a.parentNode.insertBefore(k, a));
+        // Загружаем счётчик после onload и в простое, чтобы не блокировать первую отрисовку
+        function load() {
+          ((k = e.createElement(t)),
+            (a = e.getElementsByTagName(t)[0]),
+            (k.async = 1),
+            (k.src = r),
+            a.parentNode.insertBefore(k, a));
+        }
+        window.addEventListener("load", function () {
+          if (window.requestIdleCallback) {
+            requestIdleCallback(load, { timeout: 3000 });
+          } else {
+            setTimeout(load, 1500);
+          }
+        });
       })(
         window,
         document,
@@ -159,12 +177,26 @@
     <!-- figma:body-end -->
     <!-- Bitrix24 site button -->
     <script>
+      // Виджет грузим при первом действии пользователя или через 6 с после загрузки страницы
       (function (w, d, u) {
-        var s = d.createElement("script");
-        s.async = true;
-        s.src = u + "?" + ((Date.now() / 60000) | 0);
-        var h = d.getElementsByTagName("script")[0];
-        h.parentNode.insertBefore(s, h);
+        var done = false;
+        function load() {
+          if (done) return;
+          done = true;
+          var s = d.createElement("script");
+          s.async = true;
+          s.src = u + "?" + ((Date.now() / 60000) | 0);
+          var h = d.getElementsByTagName("script")[0];
+          h.parentNode.insertBefore(s, h);
+        }
+        ["scroll", "pointerdown", "keydown", "touchstart"].forEach(
+          function (ev) {
+            w.addEventListener(ev, load, { once: true, passive: true });
+          },
+        );
+        w.addEventListener("load", function () {
+          setTimeout(load, 6000);
+        });
       })(
         window,
         document,

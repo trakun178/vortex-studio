@@ -95,7 +95,7 @@ const SUBSCRIPTIONS = [
   {
     name: "База",
     price: "10 000",
-    color: "#4a6070",
+    color: "#7f97a8",
     perks: ["1 задача в месяц", "Техподдержка 8/5", "Хостинг включён"],
   },
   {
@@ -127,21 +127,21 @@ const PORTFOLIO = [
     title: "Шабашка DNR",
     category: "Портал · объявления, парсинг, админка",
     year: "2026",
-    img: "/img/shabashka.png",
+    img: "/img/shabashka.webp",
     link: "https://shabashka.sofoniya.ru",
   },
   {
     title: "Перетяжка и ремонт мягкой мебели в ДНР — SOFONIYA",
     category: "Лендинг для мастерской перетяжки.",
     year: "2026",
-    img: "/img/peretyazhka.jpg",
+    img: "/img/peretyazhka.webp",
     link: "https://peretyazhka.sofoniya.ru/",
   },
   {
     title: "Бот-касса Озон Банк",
     category: "Max-бот · касса и приём оплат",
     year: "2026",
-    img: "/img/ozonbot.png",
+    img: "/img/ozonbot.webp",
     link: "https://max.ru/id101102624468_2_bot",
   },
   {
@@ -406,7 +406,7 @@ function Hero() {
                 <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
                 <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
                 <span
-                  className="ml-3 text-[#4a6070] text-xs"
+                  className="ml-3 text-[#7f97a8] text-xs"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   vortex — генерация проекта
@@ -420,7 +420,7 @@ function Hero() {
                   lineHeight: 1.8,
                 }}
               >
-                <p className="text-[#4a6070]">
+                <p className="text-[#7f97a8]">
                   $ vortex init --type=corporate --ai=on
                 </p>
                 <p className="text-[#39ff6e]">✔ Анализ брифа завершён</p>
@@ -432,7 +432,7 @@ function Hero() {
                   🟢 Сайт готов:{" "}
                   <span className="text-[#39ff6e]">https://yoursite.ru</span>
                 </p>
-                <p className="text-[#4a6070] mt-2">
+                <p className="text-[#7f97a8] mt-2">
                   Время: 14 дней · Бюджет: в рамках
                 </p>
               </div>
@@ -455,7 +455,7 @@ function Hero() {
                   >
                     {s.v}
                   </p>
-                  <p className="text-[#4a6070] text-xs mt-0.5">{s.l}</p>
+                  <p className="text-[#7f97a8] text-xs mt-0.5">{s.l}</p>
                 </div>
               ))}
             </div>
@@ -547,7 +547,7 @@ function Pricing() {
                 </div>
               )}
               <p
-                className="text-xs font-semibold text-[#4a6070] tracking-widest uppercase mb-3"
+                className="text-xs font-semibold text-[#7f97a8] tracking-widest uppercase mb-3"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 {p.name}
@@ -566,7 +566,7 @@ function Pricing() {
                 >
                   {p.price} ₽
                 </span>
-                <span className="text-[#4a6070] text-sm ml-1">
+                <span className="text-[#7f97a8] text-sm ml-1">
                   / {p.period}
                 </span>
               </div>
@@ -618,6 +618,7 @@ function Pricing() {
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Выбрать
+                <span className="sr-only"> тариф «{p.name}»</span>
               </a>
             </div>
           ))}
@@ -675,7 +676,7 @@ function Subscriptions() {
                   <span
                     className="font-black text-lg"
                     style={{
-                      color: active === s.name ? s.color : "#4a6070",
+                      color: active === s.name ? s.color : "#7f97a8",
                       fontFamily: "var(--font-display)",
                     }}
                   >
@@ -739,7 +740,7 @@ function Subscriptions() {
                   style={{ color: s.color, fontFamily: "var(--font-display)" }}
                 >
                   {s.price} ₽
-                  <span className="text-base text-[#4a6070] font-normal ml-1">
+                  <span className="text-base text-[#7f97a8] font-normal ml-1">
                     / месяц
                   </span>
                 </p>
@@ -802,12 +803,20 @@ function Portfolio() {
                   src={item.img}
                   alt=""
                   aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-40 from-[#0e1318]/60 via-transparent to-transparent"
+                  loading="lazy"
+                  decoding="async"
+                  width={600}
+                  height={338}
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-40"
                 />
                 {/* основное фото целиком, без обрезки и растягивания */}
                 <img
                   src={item.img}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={600}
+                  height={338}
                   className="relative w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -819,12 +828,12 @@ function Portfolio() {
                     >
                       {item.title}
                     </h3>
-                    <p className="text-[#4a6070] text-xs mt-0.5 min-h-[2.25rem]">
+                    <p className="text-[#7f97a8] text-xs mt-0.5 min-h-[2.25rem]">
                       {item.category}
                     </p>
                   </div>
                   <span
-                    className="text-[#4a6070] text-xs mt-1"
+                    className="text-[#7f97a8] text-xs mt-1"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     {item.year}
@@ -965,7 +974,7 @@ function Contact() {
                   Мы свяжемся с вами в течение 2 часов.
                 </p>
                 <button
-                  className="mt-8 text-sm text-[#4a6070] underline underline-offset-4 hover:text-[#7a9ab0]"
+                  className="mt-8 text-sm text-[#7f97a8] underline underline-offset-4 hover:text-[#b0c8d8]"
                   onClick={() => {
                     setSent(false);
                     setForm({
@@ -1030,7 +1039,7 @@ function Contact() {
                 </div>
                 <div>
                   <label
-                    className="block text-xs text-[#4a6070] mb-1.5"
+                    className="block text-xs text-[#7f97a8] mb-1.5"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     Услуга
@@ -1052,7 +1061,7 @@ function Contact() {
                 </div>
                 <div>
                   <label
-                    className="block text-xs text-[#4a6070] mb-1.5"
+                    className="block text-xs text-[#7f97a8] mb-1.5"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     Описание задачи
@@ -1064,7 +1073,7 @@ function Contact() {
                     }
                     placeholder="Расскажите о вашем проекте, целях, сроках..."
                     rows={4}
-                    className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-4 py-3 text-sm text-[#e8eef4] placeholder:text-[#2e4050] focus:outline-none focus:border-[#39ff6e50] transition-colors resize-none"
+                    className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-4 py-3 text-sm text-[#e8eef4] placeholder:text-[#74899b] focus:outline-none focus:border-[#39ff6e50] transition-colors resize-none"
                   />
                 </div>
                 <button
@@ -1082,17 +1091,17 @@ function Contact() {
                       href="https://t.me/vortexstudio_ru?direct"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-[#7a9ab0]"
+                      className="underline underline-offset-2 hover:text-[#b0c8d8]"
                     >
                       Telegram
                     </a>
                   </p>
                 )}
-                <p className="text-center text-xs text-[#4a6070]">
+                <p className="text-center text-xs text-[#7f97a8]">
                   Нажимая кнопку, вы соглашаетесь с{" "}
                   <a
                     href="/privacy.html"
-                    className="underline underline-offset-2 hover:text-[#7a9ab0]"
+                    className="underline underline-offset-2 hover:text-[#b0c8d8]"
                   >
                     политикой конфиденциальности
                   </a>
@@ -1124,7 +1133,7 @@ function Field({
   return (
     <div>
       <label
-        className="block text-xs text-[#4a6070] mb-1.5"
+        className="block text-xs text-[#7f97a8] mb-1.5"
         style={{ fontFamily: "var(--font-mono)" }}
       >
         {label}
@@ -1136,7 +1145,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
-        className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-4 py-3 text-sm text-[#e8eef4] placeholder:text-[#2e4050] focus:outline-none focus:border-[#39ff6e50] transition-colors"
+        className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-4 py-3 text-sm text-[#e8eef4] placeholder:text-[#74899b] focus:outline-none focus:border-[#39ff6e50] transition-colors"
       />
     </div>
   );
@@ -1161,7 +1170,7 @@ function Footer() {
                 VORTEX<span className="text-[#39ff6e]">.studio</span>
               </span>
             </div>
-            <p className="text-[#4a6070] text-sm leading-relaxed max-w-xs">
+            <p className="text-[#7f97a8] text-sm leading-relaxed max-w-xs">
               AI-powered веб-студия. Разрабатываем сайты, порталы и сервисы для
               амбициозных компаний России.
             </p>
@@ -1177,7 +1186,7 @@ function Footer() {
                     href={x.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 rounded border border-[#1e2d3d] text-[#4a6070] hover:border-[#39ff6e40] hover:text-[#39ff6e] text-xs flex items-center justify-center transition-all duration-200"
+                    className="w-8 h-8 rounded border border-[#1e2d3d] text-[#7f97a8] hover:border-[#39ff6e40] hover:text-[#39ff6e] text-xs flex items-center justify-center transition-all duration-200"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     {x.s}
@@ -1185,7 +1194,7 @@ function Footer() {
                 ) : (
                   <span
                     key={x.s}
-                    className="w-8 h-8 rounded border border-[#1e2d3d] text-[#4a6070] text-xs flex items-center justify-center"
+                    className="w-8 h-8 rounded border border-[#1e2d3d] text-[#7f97a8] text-xs flex items-center justify-center"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     {x.s}
@@ -1197,7 +1206,7 @@ function Footer() {
 
           <div>
             <p
-              className="text-xs text-[#4a6070] mb-4 tracking-widest"
+              className="text-xs text-[#7f97a8] mb-4 tracking-widest"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               УСЛУГИ
@@ -1224,7 +1233,7 @@ function Footer() {
 
           <div>
             <p
-              className="text-xs text-[#4a6070] mb-4 tracking-widest"
+              className="text-xs text-[#7f97a8] mb-4 tracking-widest"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               КОМПАНИЯ
@@ -1246,7 +1255,7 @@ function Footer() {
                       {x.l}
                     </a>
                   ) : (
-                    <span className="text-sm text-[#4a6070]">{x.l}</span>
+                    <span className="text-sm text-[#7f97a8]">{x.l}</span>
                   )}
                 </li>
               ))}
@@ -1256,7 +1265,7 @@ function Footer() {
 
         <div className="border-t border-[#1e2d3d] pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p
-            className="text-[#4a6070] text-xs"
+            className="text-[#7f97a8] text-xs"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             © 2026 VORTEX.studio — все права защищены
@@ -1264,11 +1273,11 @@ function Footer() {
           <div className="flex gap-6">
             <a
               href="/privacy.html"
-              className="text-[#4a6070] hover:text-[#7a9ab0] text-xs transition-colors"
+              className="text-[#7f97a8] hover:text-[#b0c8d8] text-xs transition-colors"
             >
               Политика конфиденциальности
             </a>
-            <span className="text-[#4a6070] text-xs">Оферта — скоро</span>
+            <span className="text-[#7f97a8] text-xs">Оферта — скоро</span>
           </div>
         </div>
       </div>
@@ -1440,7 +1449,7 @@ function FloatingContact() {
             <button
               onClick={() => setChatOpen(false)}
               aria-label="Закрыть чат"
-              className="text-[#4a6070] hover:text-[#e8eef4]"
+              className="text-[#7f97a8] hover:text-[#e8eef4]"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <line
@@ -1472,7 +1481,7 @@ function FloatingContact() {
             >
               <div>
                 <p
-                  className="text-[10px] text-[#4a6070] mb-0.5"
+                  className="text-[10px] text-[#7f97a8] mb-0.5"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   VORTEX · Дмитрий
@@ -1488,7 +1497,7 @@ function FloatingContact() {
                     className="text-[10px] mb-0.5"
                     style={{
                       fontFamily: "var(--font-mono)",
-                      color: m.sender === "visitor" ? "#39ff6e" : "#4a6070",
+                      color: m.sender === "visitor" ? "#39ff6e" : "#7f97a8",
                     }}
                   >
                     {m.sender === "visitor" ? "Вы" : "VORTEX · Дмитрий"}
@@ -1513,7 +1522,7 @@ function FloatingContact() {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="Твой Telegram или телефон (для связи)"
-                  className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-3 py-2 text-sm text-[#e8eef4] placeholder:text-[#2e4050] focus:outline-none focus:border-[#39ff6e50] transition-colors"
+                  className="w-full bg-[#141c24] border border-[#1e2d3d] rounded-lg px-3 py-2 text-sm text-[#e8eef4] placeholder:text-[#74899b] focus:outline-none focus:border-[#39ff6e50] transition-colors"
                 />
               )}
               <div className="flex gap-2">
@@ -1528,7 +1537,7 @@ function FloatingContact() {
                     );
                   }}
                   placeholder="Сообщение..."
-                  className="flex-1 bg-[#141c24] border border-[#1e2d3d] rounded-lg px-3 py-2 text-sm text-[#e8eef4] placeholder:text-[#2e4050] focus:outline-none focus:border-[#39ff6e50] transition-colors"
+                  className="flex-1 bg-[#141c24] border border-[#1e2d3d] rounded-lg px-3 py-2 text-sm text-[#e8eef4] placeholder:text-[#74899b] focus:outline-none focus:border-[#39ff6e50] transition-colors"
                 />
                 <button
                   type="submit"
