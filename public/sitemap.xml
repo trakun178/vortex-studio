@@ -7,6 +7,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://vortex-studio.ru/sajt-donetsk/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vortex-studio.ru/telegram-bot-donetsk/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vortex-studio.ru/lending-donetsk/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vortex-studio.ru/korporativnyj-sajt-donetsk/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://vortex-studio.ru/privacy.html</loc>
     <priority>0.3</priority>
   </url>
