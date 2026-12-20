@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import YandexAds from "./YandexAds";
+import GridRender from "./GridRender";
 
 // Бэкенд (Google Apps Script): заявки, чат, брифы
 const API_HOOK =
@@ -296,8 +297,9 @@ function Hero() {
   return (
     <section
       id="услуги"
-      className="relative min-h-screen flex flex-col justify-center pt-16 overflow-hidden grid-bg"
+      className="relative min-h-screen flex flex-col justify-center pt-16 overflow-hidden"
     >
+      <GridRender />
       {/* Neon radial glow */}
       <div
         className="absolute pointer-events-none"
@@ -321,7 +323,7 @@ function Hero() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 py-24 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left copy */}
           <div>
